@@ -1,0 +1,106 @@
+.lewa
+{
+    float:left;
+    width:80%;
+}
+
+aside
+{
+    float:right;
+}
+
+footer
+{
+    clear:both;
+}
+
+
+body 
+{
+    font-family: Garamond;
+}
+
+header
+{
+    background-color:tomato;
+    color: white;
+    text-align: center;
+    height:80px;
+}
+
+main
+{
+    width:80%;
+    height:600px;
+}
+aside
+{
+    background-color: coral;
+    width:20%;
+    height:695px;
+    margin-top:20px;
+}
+footer
+{
+    background-color: tomato;
+    color:white;
+    text-align: center;
+    
+}
+
+img
+{
+    border-radius:50%;
+    padding-right:10px;
+    padding-left:10px;
+}
+
+.chat
+{
+    border:solid 1px tomato;
+    height:470px;
+    margin:15px;
+    overflow:scroll;
+}
+
+.wypJ,.wypK
+{
+    border-radius: 5px;
+    width: 90%;
+    height:70px;
+    margin:2%;
+    padding:3px;
+}
+
+.wypJ
+{
+    background-color:#EEE;
+}
+
+.wypJ img
+{
+    float:left;
+}
+
+.wypK
+{
+    background-color: #CCC;
+    text-align: right;
+}
+.wypK img
+{
+    float:right;
+}
+
+button
+{
+    background-color:tomato;
+    border:solid 1px darkred;
+    padding: 5px;
+    font-family:Bold;
+}
+
+input
+{
+    width:500px;
+}

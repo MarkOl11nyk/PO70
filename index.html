@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <section class="lewa">
+    <header>
+        <h2>Chat</h2>
+    </header>
+
+    <main>
+        <section class="chat" id="chat">
+
+        <section class="wypJ" id="wypJ">
+            <img src="Jolka.jpg" alt="Jolanta Nowak">
+            <p>Cześć idziesz jutro do kina?</p>
+        </section>
+
+        <section class="wypK">
+            <img src="Krzysiek.jpg" alt="Krzystof Łukasiński"> 
+            <p>Tak! A ty?</p> 
+        </section>
+
+        </section>
+
+        <label for="wiadomosc">Wpisz wiadomość:</label>
+        <input type="text" id="wiadomosc" name="text">
+        <button type="button" onclick="wiadomoscJolanty()" id="wiadomosc">Wyślij</button> <br>
+        <button type="button" onclick="odpKrzystofa()" id="odp">Generuj losową odpowiedź</button>
+    </main>
+
+</section>
+
+    <aside>
+        <h3>Chaty</h3>
+        <ul>
+            <li>Ogólny</li>
+            <li>Tematyczne</li>
+                <ol>
+                    <li>Turystyczny</li>
+                    <li>Żeglarski</li>
+                    <li>Filatelistyczny</li>
+                    <li>Hodowla zwierzątek domowych</li>
+                </ol>
+        </ul>
+        <h3>Uczestnicy</h3>
+        <p>Jolanta Nowak</p>
+        <img src="Jolka.jpg" alt="Jolanta Nowak">
+        <p>Krzystof Łukasiński</p>
+        <img src="Krzysiek.jpg" alt="Krzystof Łukasiński">
+
+    </aside>
+
+    <footer>
+        <h5>Chat wykonał:Mark Oliinyk</h5>
+    </footer>
+    <script>
+
+    const tekstyKrzysztofa = [
+    "Świetnie!",
+    "Kto gra główną rolę?",
+    "Lubisz filmy Tego reżysera?",
+    "Będę 10 minut wcześniej",
+    "Może kupimy sobie popcorn?",
+    "Ja wolę Colę",
+    "Zaproszę jeszcze Grześka",
+    "Tydzień temu też byłem w kinie na Diunie",
+    "Ja funduję bilety"];
+
+
+const chat = document.getElementById("chat");
+
+function DoDoluChat() 
+{
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function wiadomoscJolanty() 
+{
+    const wiadomosc = document.getElementById("wiadomosc");
+    const trescWiadomosci = wiadomosc.value;
+
+    if (trescWiadomosci.trim() !== "") {
+        const blokWyp = document.createElement("section");
+        blokWyp.className = "wypJ";
+
+        const obraz = document.createElement("img");
+        obraz.src = "Jolka.jpg";
+        obraz.alt = "Jolanta Nowak";
+
+        const paragraf = document.createElement("p");
+        paragraf.textContent = trescWiadomosci;
+
+        blokWyp.appendChild(obraz);
+        blokWyp.appendChild(paragraf);
+        chat.appendChild(blokWyp);
+
+        wiadomosc.value = ""; 
+        przewinChat();
+    }
+}
+
+function odpKrzystofa() 
+{
+    const random = Math.random() * tekstyKrzysztofa.length;
+    const wylosowanyTekst = tekstyKrzysztofa[random];
+
+    const blokWyp = document.createElement("section");
+    blokWyp.className = "wypK"; 
+
+    const obraz = document.createElement("img");
+    obraz.src = "Krzysiek.jpg";
+    obraz.alt = "Krzysztof Łukasiński";
+
+    const paragraf = document.createElement("p");
+    paragraf.textContent = wylosowanyTekst;
+
+    blokWyp.appendChild(obraz);
+    blokWyp.appendChild(paragraf);
+    chat.appendChild(blokWyp);
+
+    doDoluChat();
+}
+
+    </script>
+</body>
+</html>
